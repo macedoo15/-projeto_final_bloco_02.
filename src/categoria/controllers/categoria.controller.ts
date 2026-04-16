@@ -1,12 +1,14 @@
 import { Controller, Get, HttpStatus, HttpCode, Param, Post, Body, Put, Delete } from "@nestjs/common";
 import { Categoria } from "../entities/categoria.entity";
 import { CategoriaService } from "../services/categoria.service";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags('Categorias')
 @Controller('/categoria')
 export class CategoriaController {
     constructor(private readonly categoriaService: CategoriaService){}
 
-    @Get()
+    @Get() 
     @HttpCode(HttpStatus.OK)
     findAll(): Promise<Categoria[]>{
         return this.categoriaService.findAll();
